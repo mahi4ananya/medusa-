@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="theme-color" content="#045960" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#051619" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Medusa — Scan result</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css" />
+
+</head>
+<body>
+<div class="app-shell">
+  <div class="sidebar">
+        <a class="brand" href="index.html">
+          <div class="brand-mark"><img src="assets/img/medusa-logo.png" alt="Medusa logo" width="52" height="52"></div>
+          <div>
+            <div class="brand-name">Medusa</div>
+            <div class="brand-note" data-i18n="brand_note">smart medicine record</div>
+          </div>
+        </a>
+        <div class="nav-label" data-i18n="nav_workspace">Workspace</div>
+        <div class="nav-list">
+          <a class="nav-item" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg><span data-i18n="nav_overview">Overview</span></a>
+          <a class="nav-item nav-active" href="scan.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8M12 8v8"/></svg><span data-i18n="nav_scan">Scan medicine</span></a>
+          <a class="nav-item" href="risk.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="nav_risk">Salt & risk</span></a>
+          <a class="nav-item" href="prescriptions.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><path d="M6 3h8a4 4 0 0 1 0 8H6V3Z"/><path d="m11 11 6 10M17 11l-6 10"/></svg><span data-i18n="nav_prescriptions">Prescriptions</span></a>
+          <a class="nav-item" href="generic.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><path d="M20 12 12 20 4 12V4h8l8 8Z"/><circle cx="8.5" cy="8.5" r="1.5"/></svg><span data-i18n="nav_generic">Generic & prices</span></a>
+          <a class="nav-item" href="reminders.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="nav_reminders">Reminders</span><span class="nav-badge" data-reminder-count>0</span></a>
+          <a class="nav-item" href="profile.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-i18n="nav_profile">My profile</span></a>
+        </div>
+        <div class="sidebar-spacer"></div>
+        <div class="index-card care-card">
+          <div class="care-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true"><path d="M20.8 5.7a5.5 5.5 0 0 0-7.8 0L12 6.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.5a5.5 5.5 0 0 0 0-7.8Z"/></svg></div>
+          <div class="care-title" data-i18n="care_title">Connect with a provider</div>
+          <div class="care-copy" data-i18n="care_copy">Share your health record securely with a doctor or pharmacist.</div>
+          <div class="action action-secondary"><span data-i18n="care_action">Share record</span> <svg class="icon" viewBox="0 0 24 24" fill="none" width="14" height="14" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></div>
+        </div>
+        <a class="profile-row" href="profile.html">
+          <div class="avatar">AM</div>
+          <div class="profile-copy">
+            <div class="profile-name" data-i18n="profile_name">User</div>
+            <div class="profile-meta" data-i18n="profile_meta">My profile</div>
+          </div>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" width="15" height="15" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+      </div>
+  <div class="main">
+    <div class="topbar">
+          <div class="top-left"><button class="menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div>
+            <div class="eyebrow" id="todayDate"></div>
+            <div class="page-title" data-i18n="scan_result_title">Your medicine details</div>
+          </div></div>
+          <div class="top-actions">
+            <div class="lang-toggle" role="button" tabindex="0"><span>EN</span></div>
+            <div class="theme-toggle" role="button" tabindex="0"><div class="theme-thumb"></div><span>light</span></div>
+            <div class="icon-button" role="button" tabindex="0"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></div>
+            <div class="action action-primary" onclick="location.href='scan.html'"><svg class="icon" viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8M12 8v8"/></svg> <span data-i18n="back_to_scan">Scan another</span></div>
+          </div>
+        </div>
+    <div class="content">
+
+      <div class="workspace-page">
+        <div class="workspace-heading">
+          <div>
+            <div class="workspace-kicker" data-i18n="scan_result_kicker">scan result</div>
+            <div class="workspace-title" data-i18n="scan_result_title">Your medicine details</div>
+            <div class="workspace-copy" data-i18n="scan_result_copy">Everything Medusa found from your scan — how to take it, where to buy it, and a cheaper alternative if one exists.</div>
+          </div>
+          <span class="secure-chip"><svg class="icon" viewBox="0 0 24 24" fill="none" width="14" height="14" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg> <span data-i18n="secure_chip">Private on this device</span></span>
+        </div>
+
+        <div id="summaryArea"></div>
+        <div id="resultArea"></div>
+        <div id="ecopyArea"></div>
+
+        <div class="disclaimer"><svg class="icon" viewBox="0 0 24 24" fill="none" width="15" height="15" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="disclaimer">Medusa supports safer decisions but does not replace your doctor or pharmacist. Always confirm substitutions with a medical professional.</span></div>
+      </div>
+
+    </div>
+      <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="assets/img/medusa-logo-dark.png" alt="" width="48" height="48">
+          <div><div class="footer-name">Medusa</div><div class="footer-note" data-i18n="footer_note">Smart medicine record</div></div>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="index.html" data-i18n="nav_overview">Overview</a>
+          <a href="scan.html" data-i18n="nav_scan">Scan medicine</a>
+          <a href="prescriptions.html" data-i18n="nav_prescriptions">Prescriptions</a>
+          <a href="reminders.html" data-i18n="nav_reminders">Reminders</a>
+          <a href="profile.html" data-i18n="nav_profile">My profile</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="footer-year">2026</span> Medusa. <span data-i18n="footer_rights">All rights reserved.</span></span>
+        <span data-i18n="footer_disclaimer">For information only. Not a substitute for professional medical advice.</span>
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/common.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("todayDate").textContent = new Intl.DateTimeFormat(MedusaI18n.getLang()==="hi"?"hi-IN":"en-IN", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+  document.addEventListener("medusa-lang-changed", () => {
+    document.getElementById("todayDate").textContent = new Intl.DateTimeFormat(MedusaI18n.getLang()==="hi"?"hi-IN":"en-IN", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+  });
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const summaryArea = document.getElementById("summaryArea");
+  const resultArea = document.getElementById("resultArea");
+  const ecopyArea = document.getElementById("ecopyArea");
+
+  const ICON_WARN = '<svg class="icon" viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a1 1 0 0 0 .9 1.5h17.4a1 1 0 0 0 .9-1.5L13.7 3.9a1 1 0 0 0-1.7 0Z"/></svg>';
+  const ICON_CHECK = '<svg class="icon" viewBox="0 0 24 24" fill="none" width="14" height="14" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>';
+  const ICON_BELL = '<svg class="icon" viewBox="0 0 24 24" fill="none" width="14" height="14" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>';
+  const ICON_CART = '<svg class="icon" viewBox="0 0 24 24" fill="none" width="14" height="14" aria-hidden="true"><path d="M4 4h2l2.4 12.4a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>';
+
+  let lastText = "";
+  let ecopyLines = [];
+  let ecopyLang = "en";
+  let ecopyTranslations = {};
+
+  function escapeHtml(s) {
+    return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  // --- Empty state: someone opened this page directly with no scan yet ---
+  function renderEmpty() {
+    resultArea.innerHTML = `
+      <div class="rx-sheet" style="margin-top:18px">
+        <div class="rx-item" style="border-bottom:none;text-align:center;padding:34px 18px">
+          ${ICON_WARN}
+          <div class="rx-item-name" style="margin-top:10px">${MedusaI18n.t("no_scan_data_title")}</div>
+          <div class="rx-item-salt" style="margin:8px auto 18px;max-width:420px">${MedusaI18n.t("no_scan_data_copy")}</div>
+          <div class="action action-primary" style="display:inline-flex" onclick="location.href='scan.html'"><span>${MedusaI18n.t("go_to_scan")}</span></div>
+        </div>
+      </div>`;
+  }
+
+  // --- Per-medicine full detail card: name, how & when to take, where to
+  // buy, manufacturer, cheaper alternative and uses/side effects — all
+  // visible at once, nothing hidden behind a "view more" link. ---
+  function knowMoreHtml(med, uid) {
+    return `
+      <div class="know-more is-open" data-know-more="${uid}">
+        <div class="know-more-toggle" data-know-toggle="${uid}">
+          <span>${MedusaI18n.t("know_more")}</span>
+          <svg class="icon chev" viewBox="0 0 24 24" fill="none" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="know-more-body">
+          <div class="know-more-block"><b>${MedusaI18n.t("uses_label")}</b><p>${med.uses}</p></div>
+          <div class="know-more-block"><b>${MedusaI18n.t("side_effects_label")}</b><ul>${med.sideEffects.map(s => `<li>${s}</li>`).join("")}</ul></div>
+        </div>
+      </div>`;
+  }
+
+  function detailCardHtml(med) {
+    const risk = MedusaStore.checkAllergyRisk(med);
+    const safe = risk.safe;
+    const saving = MedusaStore.genericSavingFor(med);
+    const pct = MedusaStore.genericSavingPct(med);
+    const alts = MedusaStore.getAlternativesBySalt(med.salt, med.name);
+    const freq = med.frequency || { perDay: 1, times: [], note: "" };
+
+    return `
+      <div class="rx-sheet" style="margin-top:18px" data-med-card="${med.name}">
+        <div class="rx-sheet-head">
+          <div>
+            <div class="rx-sheet-title" style="font-size:19px">${med.name}</div>
+            <div class="rx-sheet-sub">${med.salt} · ${med.dose}${med.form ? " · " + med.form : ""}</div>
+            ${med.company ? `<div class="rx-sheet-sub" style="margin-top:2px">${MedusaI18n.t("company_label")}: <span class="mono">${med.company}</span></div>` : ""}
+          </div>
+          <div class="rx-item-actions">
+            <div class="action action-primary" data-add-reminder="${med.name}">${ICON_BELL} <span>${MedusaI18n.t("add_to_reminders")}</span></div>
+          </div>
+        </div>
+        <div class="rx-item" style="border-bottom:none">
+          <div class="toast-result ${safe ? '' : 'is-risk'}" style="margin-top:0">
+            ${safe ? ICON_CHECK : ICON_WARN}
+            <div><b>${safe ? MedusaI18n.t('result_safe_title') : MedusaI18n.t('result_unsafe_title')}</b>
+            ${safe ? '' : `<span>${MedusaI18n.t('result_unsafe_copy', {allergen: risk.flagged.join(', ')})}</span>`}</div>
+          </div>
+
+          <div class="panel-title" style="margin-top:20px;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em">${MedusaI18n.t("how_to_take_label")}</div>
+          <div class="rx-item-freq" style="margin-top:8px">${ICON_BELL} ${MedusaI18n.t("dose_frequency_x", {n: freq.perDay})} · ${freq.note}</div>
+          ${freq.times && freq.times.length ? `<div class="rx-item-salt" style="margin-top:8px">${freq.times.join(" · ")}</div>` : ""}
+
+          <div class="panel-title" style="margin-top:20px;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em">${MedusaI18n.t("where_to_buy_label")}</div>
+          <div class="buy-row">
+            <a class="action action-secondary" target="_blank" rel="noopener" href="${MedusaStore.buyBrandUrl(med)}">${ICON_CART} <span>${MedusaI18n.t("buy_brand")}</span></a>
+            <a class="action action-primary" target="_blank" rel="noopener" href="${MedusaStore.buyGenericUrl(med)}">${ICON_CART} <span>${MedusaI18n.t("buy_generic")}</span></a>
+            <a class="action action-secondary" target="_blank" rel="noopener" href="${MedusaStore.janAushadhiUrl()}"><span>${MedusaI18n.t("buy_jan_aushadhi")}</span></a>
+          </div>
+
+          <div class="panel-title" style="margin-top:20px;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em">${MedusaI18n.t("cheaper_alternative_label")}</div>
+          <div class="price-compare">
+            <div class="price-box">
+              <div class="price-box-label">${MedusaI18n.t("brand_price_label")}</div>
+              <div class="price-box-name">${med.name}</div>
+              <div class="price-box-amount">₹${med.mrp}</div>
+            </div>
+            <div class="price-box is-generic">
+              <div class="price-box-label">${MedusaI18n.t("generic_price_label")}</div>
+              <div class="price-box-name">${med.genericName || "—"}</div>
+              <div class="price-box-amount">₹${med.genericPrice}</div>
+            </div>
+          </div>
+          ${saving > 0
+            ? `<div class="savings-banner"><span class="mono" style="font-weight:700">₹</span><span>${MedusaI18n.t("you_save", {amount: saving, pct: pct})}</span></div>`
+            : `<div class="info-banner" style="margin-top:12px">${ICON_WARN}<span>${MedusaI18n.t("no_generic_saving")}</span></div>`}
+
+          ${alts.length ? `
+          <div class="panel" style="padding:16px 18px 4px;margin-top:16px">
+            <div class="panel-title" style="font-size:13px">${MedusaI18n.t("other_brands_same_salt")}</div>
+            <div class="alt-table">
+              ${(() => {
+                const cheapestPrice = Math.min(med.genericPrice, med.mrp, ...alts.map(a => Math.min(a.mrp, a.genericPrice)));
+                return alts.map(a => {
+                  const isCheapest = Math.min(a.mrp, a.genericPrice) === cheapestPrice;
+                  return `<div class="alt-row">
+                    <div><div class="alt-name">${a.name}</div>${a.company ? `<div class="alt-company">${a.company}</div>` : ""}</div>
+                    <div class="alt-price ${isCheapest ? 'is-cheapest' : ''}">₹${a.mrp} <span style="color:var(--faint);font-weight:500">mrp</span></div>
+                    <div class="alt-price ${isCheapest ? 'is-cheapest' : ''}">₹${a.genericPrice} <span style="color:var(--faint);font-weight:500">gen.</span></div>
+                    <div>${isCheapest ? `<span class="cheapest-pill">${MedusaI18n.t("cheapest_tag")}</span>` : ""}</div>
+                  </div>`;
+                }).join("");
+              })()}
+            </div>
+          </div>` : ""}
+
+          ${knowMoreHtml(med, med.name)}
+        </div>
+      </div>`;
+  }
+
+  function bindCard(root, med) {
+    root.querySelectorAll(`[data-know-toggle="${CSS.escape(med.name)}"]`).forEach((el) => {
+      el.addEventListener("click", () => {
+        root.querySelector(`[data-know-more="${CSS.escape(med.name)}"]`).classList.toggle("is-open");
+      });
+    });
+    root.querySelectorAll(`[data-add-reminder="${CSS.escape(med.name)}"]`).forEach((el) => {
+      el.addEventListener("click", () => {
+        MedusaStore.addRemindersFor(med);
+        el.innerHTML = `${ICON_CHECK} <span>${MedusaI18n.t("added_to_reminders")}</span>`;
+        el.setAttribute("aria-disabled", "true");
+      });
+    });
+  }
+
+  // --- Lines that looked like a medicine name but aren't in Medusa's list
+  // yet — same "add it yourself" flow as before, just living here now. ---
+  function unrecognizedHtml(candidates, hadMatches) {
+    const copy = hadMatches ? MedusaI18n.t("unmatched_copy_with_matches") : MedusaI18n.t("unmatched_copy_no_matches");
+    return `
+      <div class="rx-sheet" style="margin-top:18px">
+        <div class="rx-sheet-head">
+          <div>
+            <div class="rx-sheet-title">${ICON_WARN} ${MedusaI18n.t("unmatched_title")}</div>
+            <div class="rx-sheet-sub">${copy}</div>
+          </div>
+        </div>
+        ${candidates.map((line, i) => `
+          <div class="rx-item" data-candidate-row="${i}">
+            <div class="rx-item-top" style="align-items:flex-end;flex-wrap:wrap;gap:10px">
+              <div class="field-row" style="flex:1;min-width:220px;flex-direction:column;align-items:stretch;gap:8px">
+                <input class="field-input" data-cand-name value="${line.replace(/"/g, "&quot;")}" placeholder="${MedusaI18n.t("candidate_name_label")}"/>
+                <input class="field-input" data-cand-salt placeholder="${MedusaI18n.t("candidate_salt_ph")}"/>
+                <input class="field-input" data-cand-dose placeholder="${MedusaI18n.t("candidate_dose_ph")}"/>
+              </div>
+              <div class="rx-item-actions">
+                <div class="action action-primary" data-add-candidate="${i}"><span>${MedusaI18n.t("add_medicine_btn")}</span></div>
+                <div class="action action-secondary" data-dismiss-candidate="${i}"><span>${MedusaI18n.t("dismiss_candidate")}</span></div>
+              </div>
+            </div>
+          </div>`).join("")}
+      </div>`;
+  }
+
+  function bindUnrecognized(root) {
+    root.querySelectorAll("[data-add-candidate]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const row = btn.closest("[data-candidate-row]");
+        const name = row.querySelector("[data-cand-name]").value.trim();
+        const salt = row.querySelector("[data-cand-salt]").value.trim();
+        const dose = row.querySelector("[data-cand-dose]").value.trim();
+        if (!name) return;
+        MedusaStore.addCustomMedicine({ name, salt, dose });
+        render();
+      });
+    });
+    root.querySelectorAll("[data-dismiss-candidate]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const row = btn.closest("[data-candidate-row]");
+        if (row) row.remove();
+      });
+    });
+  }
+
+  function render() {
+    const matches = MedusaStore.findAllMedicines(lastText);
+    const candidates = MedusaStore.extractUnrecognizedCandidates(lastText, matches);
+
+    if (!matches.length) {
+      summaryArea.innerHTML = "";
+    } else {
+      summaryArea.innerHTML = `<div class="toast-result">${ICON_CHECK}<div><span>${matches.length === 1 ? MedusaI18n.t("scan_result_summary_one") : MedusaI18n.t("scan_result_summary_many", {count: matches.length})}</span></div></div>`;
+    }
+
+    if (!matches.length && !candidates.length) {
+      renderEmpty();
+      buildECopy(lastText);
+      return;
+    }
+
+    let html = matches.map(detailCardHtml).join("");
+    if (candidates.length) html += unrecognizedHtml(candidates, matches.length > 0);
+    if (!matches.length && !html) html = "";
+    resultArea.innerHTML = html || `<div class="toast-result is-risk">${ICON_WARN}<div><b>${MedusaI18n.t("ocr_no_match")}</b></div></div>`;
+
+    matches.forEach((med) => bindCard(resultArea, med));
+    bindUnrecognized(resultArea);
+    buildECopy(lastText);
+  }
+
+  // --- E-copy: a full, typed-out version of the whole scanned prescription,
+  // switchable between English and Hindi, with copy/download/print — kept
+  // from the scanner so messy handwriting is still covered here. ---
+  function buildECopy(text) {
+    const lines = (text || "")
+      .split(/[\r\n]+/)
+      .map((l) => l.trim())
+      .filter((l) => (l.match(/[A-Za-z0-9]/g) || []).length >= 2);
+    if (!lines.length) { ecopyLines = []; ecopyArea.innerHTML = ""; return; }
+    ecopyLines = lines.map((raw) => ({ raw, med: MedusaStore.findMedicine(raw) }));
+    ecopyLang = "en";
+    ecopyTranslations = {};
+    renderECopy();
+  }
+
+  function ecopyRowHtml(row, i) {
+    if (row.med) {
+      const loc = MedusaStore.getLocalizedContent(row.med, ecopyLang);
+      return `
+        <div class="ecopy-line ecopy-line-med">
+          <div class="ecopy-med-name">${row.med.name} <span class="ecopy-med-salt">— ${row.med.salt} · ${row.med.dose}</span></div>
+          <div class="ecopy-med-freq">${ICON_BELL} ${MedusaI18n.t("ecopy_dose_line", { n: row.med.frequency.perDay, note: loc.frequencyNote })}</div>
+          <div class="ecopy-med-uses">${escapeHtml(loc.uses)}</div>
+        </div>`;
+    }
+    if (ecopyLang !== "hi") {
+      return `<div class="ecopy-line"><span class="ecopy-tag">${MedusaI18n.t("ecopy_as_written")}</span><div class="ecopy-raw">${escapeHtml(row.raw)}</div></div>`;
+    }
+    const cacheKey = i + ":hi";
+    const cached = ecopyTranslations[cacheKey];
+    let translatedHtml;
+    if (cached === undefined) {
+      translatedHtml = `<div class="ecopy-translated is-loading">${MedusaI18n.t("ecopy_translating")}</div>`;
+    } else if (cached === null) {
+      translatedHtml = `<div class="ecopy-translated is-failed">${MedusaI18n.t("ecopy_translate_failed")}</div>`;
+    } else {
+      translatedHtml = `<div class="ecopy-translated">${escapeHtml(cached)}</div>`;
+    }
+    return `<div class="ecopy-line"><span class="ecopy-tag">${MedusaI18n.t("ecopy_as_written")}</span><div class="ecopy-raw">${escapeHtml(row.raw)}</div>${translatedHtml}</div>`;
+  }
+
+  function renderECopy() {
+    if (!ecopyLines.length) { ecopyArea.innerHTML = ""; return; }
+    const rowsHtml = ecopyLines.map((row, i) => ecopyRowHtml(row, i)).join("");
+    ecopyArea.innerHTML = `
+      <div class="rx-sheet ecopy-sheet" id="ecopyPrintArea">
+        <div class="rx-sheet-head">
+          <div>
+            <div class="rx-sheet-title">${MedusaI18n.t("ecopy_title")}</div>
+            <div class="rx-sheet-sub">${MedusaI18n.t("ecopy_copy")}</div>
+          </div>
+        </div>
+        <div class="ecopy-toolbar">
+          <div class="action ${ecopyLang === "en" ? "action-primary" : "action-secondary"}" data-ecopy-lang="en"><span>${MedusaI18n.t("ecopy_lang_en")}</span></div>
+          <div class="action ${ecopyLang === "hi" ? "action-primary" : "action-secondary"}" data-ecopy-lang="hi"><span>${MedusaI18n.t("ecopy_lang_hi")}</span></div>
+          <div class="action action-secondary" id="ecopyCopyBtn"><span>${MedusaI18n.t("ecopy_copy_btn")}</span></div>
+          <div class="action action-secondary" id="ecopyDownloadBtn"><span>${MedusaI18n.t("ecopy_download_btn")}</span></div>
+          <div class="action action-secondary" id="ecopyPrintBtn"><span>${MedusaI18n.t("ecopy_print_btn")}</span></div>
+        </div>
+        <div class="ecopy-body">${rowsHtml}</div>
+        <div class="ecopy-note">${MedusaI18n.t("ecopy_translate_note")}</div>
+      </div>`;
+    bindECopy();
+  }
+
+  function buildECopyPlainText() {
+    const header = ecopyLang === "hi" ? "मेडुसा — पर्चे की ई-कॉपी" : "Medusa — E-copy of prescription";
+    const blocks = ecopyLines.map((row, i) => {
+      if (row.med) {
+        const loc = MedusaStore.getLocalizedContent(row.med, ecopyLang);
+        return `${row.med.name} — ${row.med.salt} · ${row.med.dose}\n  ${MedusaI18n.t("ecopy_dose_line", { n: row.med.frequency.perDay, note: loc.frequencyNote })}\n  ${loc.uses}`;
+      }
+      const translated = ecopyTranslations[i + ":hi"];
+      if (ecopyLang === "hi" && translated) return `${row.raw}\n  \u2192 ${translated}`;
+      return row.raw;
+    });
+    return header + "\n\n" + blocks.join("\n\n");
+  }
+
+  async function requestECopyTranslationsIfNeeded() {
+    if (ecopyLang !== "hi") return;
+    const pending = ecopyLines
+      .map((row, i) => ({ row, i }))
+      .filter(({ row, i }) => !row.med && ecopyTranslations[i + ":hi"] === undefined);
+    if (!pending.length) return;
+    await Promise.all(pending.map(async ({ row, i }) => {
+      const translated = await MedusaStore.translateText(row.raw, "hi");
+      ecopyTranslations[i + ":hi"] = translated;
+    }));
+    if (ecopyLang === "hi") renderECopy();
+  }
+
+  function bindECopy() {
+    ecopyArea.querySelectorAll("[data-ecopy-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ecopyLang = btn.dataset.ecopyLang;
+        renderECopy();
+        requestECopyTranslationsIfNeeded();
+      });
+    });
+    const copyBtn = document.getElementById("ecopyCopyBtn");
+    if (copyBtn) copyBtn.addEventListener("click", async () => {
+      const text = buildECopyPlainText();
+      const span = copyBtn.querySelector("span");
+      const original = span.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        span.textContent = MedusaI18n.t("ecopy_copied_btn");
+      } catch (e) {
+        span.textContent = MedusaI18n.t("ecopy_copied_btn");
+      }
+      setTimeout(() => { span.textContent = original; }, 1500);
+    });
+    const downloadBtn = document.getElementById("ecopyDownloadBtn");
+    if (downloadBtn) downloadBtn.addEventListener("click", () => {
+      const text = buildECopyPlainText();
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "prescription-ecopy" + (ecopyLang === "hi" ? "-hi" : "-en") + ".txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+    const printBtn = document.getElementById("ecopyPrintBtn");
+    if (printBtn) printBtn.addEventListener("click", () => { window.print(); });
+  }
+
+  // --- Boot: pull the raw scanned/typed text left behind by scan.html ---
+  try { lastText = sessionStorage.getItem("medusa-scan-text") || ""; } catch (e) { lastText = ""; }
+  render();
+  document.addEventListener("medusa-lang-changed", render);
+});
+</script>
+
+<script>document.getElementById("footer-year").textContent=new Date().getFullYear();</script>
+<script src="assets/js/sidebar.js"></script>
+</body>
+</html>

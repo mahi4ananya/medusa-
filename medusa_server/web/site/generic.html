@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="theme-color" content="#045960" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#051619" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Medusa — Generic & price comparison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css" />
+
+</head>
+<body>
+<div class="app-shell">
+  <div class="sidebar">
+        <a class="brand" href="index.html">
+          <div class="brand-mark"><img src="assets/img/medusa-logo.png" alt="Medusa logo" width="52" height="52"></div>
+          <div>
+            <div class="brand-name">Medusa</div>
+            <div class="brand-note" data-i18n="brand_note">smart medicine record</div>
+          </div>
+        </a>
+        <div class="nav-label" data-i18n="nav_workspace">Workspace</div>
+        <div class="nav-list">
+          <a class="nav-item" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg><span data-i18n="nav_overview">Overview</span></a>
+          <a class="nav-item" href="scan.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8M12 8v8"/></svg><span data-i18n="nav_scan">Scan medicine</span></a>
+          <a class="nav-item" href="risk.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="nav_risk">Salt & risk</span></a>
+          <a class="nav-item" href="prescriptions.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><path d="M6 3h8a4 4 0 0 1 0 8H6V3Z"/><path d="m11 11 6 10M17 11l-6 10"/></svg><span data-i18n="nav_prescriptions">Prescriptions</span></a>
+          <a class="nav-item nav-active" href="generic.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><path d="M20 12 12 20 4 12V4h8l8 8Z"/><circle cx="8.5" cy="8.5" r="1.5"/></svg><span data-i18n="nav_generic">Generic & prices</span></a>
+          <a class="nav-item" href="reminders.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="nav_reminders">Reminders</span><span class="nav-badge" data-reminder-count>0</span></a>
+          <a class="nav-item" href="profile.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-i18n="nav_profile">My profile</span></a>
+        </div>
+        <div class="sidebar-spacer"></div>
+        <div class="index-card care-card">
+          <div class="care-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true"><path d="M20.8 5.7a5.5 5.5 0 0 0-7.8 0L12 6.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.5a5.5 5.5 0 0 0 0-7.8Z"/></svg></div>
+          <div class="care-title" data-i18n="care_title">Connect with a provider</div>
+          <div class="care-copy" data-i18n="care_copy">Share your health record securely with a doctor or pharmacist.</div>
+          <div class="action action-secondary"><span data-i18n="care_action">Share record</span> <svg class="icon" viewBox="0 0 24 24" fill="none" width="14" height="14" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></div>
+        </div>
+        <a class="profile-row" href="profile.html">
+          <div class="avatar">AM</div>
+          <div class="profile-copy">
+            <div class="profile-name" data-i18n="profile_name">User</div>
+            <div class="profile-meta" data-i18n="profile_meta">My profile</div>
+          </div>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" width="15" height="15" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+      </div>
+  <div class="main">
+    <div class="topbar">
+          <div class="top-left"><button class="menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div>
+            <div class="eyebrow" id="todayDate"></div>
+            <div class="page-title" data-i18n="generic_title">Cheaper, authentic generic medicines</div>
+          </div></div>
+          <div class="top-actions">
+            <div class="lang-toggle" role="button" tabindex="0"><span>EN</span></div>
+            <div class="theme-toggle" role="button" tabindex="0"><div class="theme-thumb"></div><span>light</span></div>
+            <div class="icon-button" role="button" tabindex="0"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></div>
+            <div class="action action-primary" onclick="location.href='scan.html'"><svg class="icon" viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8M12 8v8"/></svg> <span data-i18n="scan_button">Scan medicine</span></div>
+          </div>
+        </div>
+    <div class="content">
+
+      <div class="workspace-page">
+        <div class="workspace-heading">
+          <div>
+            <div class="workspace-kicker" data-i18n="generic_kicker">generic & prices</div>
+            <div class="workspace-title" data-i18n="generic_title">Cheaper, authentic generic medicines</div>
+            <div class="workspace-copy" data-i18n="generic_copy">Search any medicine or salt to see its price against a genuine generic alternative, check allergy risk, and find where to buy either — brand or generic.</div>
+          </div>
+        </div>
+
+        <div class="generic-hero">
+          <div class="field-row">
+            <input class="field-input" id="genericInput" type="text" data-i18n-ph="generic_placeholder" placeholder="Type a medicine, brand or salt name"/>
+            <div class="action action-primary" id="genericSearchBtn" style="margin-top:0"><svg class="icon" viewBox="0 0 24 24" fill="none" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> <span data-i18n="generic_search">Compare</span></div>
+          </div>
+        </div>
+
+        <div id="genericResult"></div>
+
+        <div class="section-head">
+          <div>
+            <div class="section-title" data-i18n="generic_browse_title">Or browse the local medicine list</div>
+          </div>
+        </div>
+        <div class="generic-grid" id="genericGrid"></div>
+
+        <div class="disclaimer"><svg class="icon" viewBox="0 0 24 24" fill="none" width="15" height="15" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="disclaimer">Medusa supports safer decisions but does not replace your doctor or pharmacist. Always confirm substitutions with a medical professional.</span></div>
+      </div>
+
+    </div>
+      <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="assets/img/medusa-logo-dark.png" alt="" width="48" height="48">
+          <div><div class="footer-name">Medusa</div><div class="footer-note" data-i18n="footer_note">Smart medicine record</div></div>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="index.html" data-i18n="nav_overview">Overview</a>
+          <a href="scan.html" data-i18n="nav_scan">Scan medicine</a>
+          <a href="prescriptions.html" data-i18n="nav_prescriptions">Prescriptions</a>
+          <a href="reminders.html" data-i18n="nav_reminders">Reminders</a>
+          <a href="profile.html" data-i18n="nav_profile">My profile</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="footer-year">2026</span> Medusa. <span data-i18n="footer_rights">All rights reserved.</span></span>
+        <span data-i18n="footer_disclaimer">For information only. Not a substitute for professional medical advice.</span>
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/common.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("todayDate").textContent = new Intl.DateTimeFormat(MedusaI18n.getLang()==="hi"?"hi-IN":"en-IN", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+  document.addEventListener("medusa-lang-changed", () => {
+    document.getElementById("todayDate").textContent = new Intl.DateTimeFormat(MedusaI18n.getLang()==="hi"?"hi-IN":"en-IN", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+  });
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const input = document.getElementById("genericInput");
+  const btn = document.getElementById("genericSearchBtn");
+  const resultBox = document.getElementById("genericResult");
+  const grid = document.getElementById("genericGrid");
+
+  const ICON_CHECK = '<svg class="icon" viewBox="0 0 24 24" fill="none" width="14" height="14" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>';
+  const ICON_WARN = '<svg class="icon" viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a1 1 0 0 0 .9 1.5h17.4a1 1 0 0 0 .9-1.5L13.7 3.9a1 1 0 0 0-1.7 0Z"/></svg>';
+
+  function knowMoreHtml(med) {
+    return `
+      <div class="know-more" data-know-more>
+        <div class="know-more-toggle" data-know-toggle>
+          <span data-i18n="know_more">${MedusaI18n.t("know_more")}</span>
+          <svg class="icon chev" viewBox="0 0 24 24" fill="none" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div class="know-more-body">
+          <div class="know-more-block"><b>${MedusaI18n.t("uses_label")}</b><p>${med.uses}</p></div>
+          <div class="know-more-block"><b>${MedusaI18n.t("side_effects_label")}</b><ul>${med.sideEffects.map(s => `<li>${s}</li>`).join("")}</ul></div>
+        </div>
+      </div>`;
+  }
+
+  function renderCompare(med) {
+    const risk = MedusaStore.checkAllergyRisk(med);
+    const saving = MedusaStore.genericSavingFor(med);
+    const pct = MedusaStore.genericSavingPct(med);
+    const alts = MedusaStore.getAlternativesBySalt(med.salt, med.name);
+    const cheapestPrice = Math.min(med.genericPrice, med.mrp, ...alts.map(a => Math.min(a.mrp, a.genericPrice)));
+
+    resultBox.innerHTML = `
+      <div class="index-card" style="padding:20px;margin-top:16px">
+        <div class="label-brand" style="font-size:22px">${med.name}</div>
+        <div class="label-dose" style="margin-top:4px">${med.salt} · ${med.dose}${med.form ? ' · ' + med.form : ''}</div>
+        ${med.company ? `<div class="label-dose" style="margin-top:3px;text-transform:none;font-weight:500">${MedusaI18n.t("company_label")}: ${med.company}</div>` : ""}
+        <div class="toast-result ${risk.safe ? '' : 'is-risk'}" style="margin-top:14px">
+          ${risk.safe ? ICON_CHECK : ICON_WARN}
+          <div><span>${risk.safe ? MedusaI18n.t("generic_allergy_ok") : MedusaI18n.t("generic_allergy_risk", {allergen: risk.flagged.join(", ")})}</span></div>
+        </div>
+        ${med.frequency ? `<div class="rx-item-freq" style="margin-top:12px">${ICON_CHECK} ${MedusaI18n.t("how_to_take_label")}: ${MedusaI18n.t("dose_frequency_x", {n: med.frequency.perDay})} · ${med.frequency.note}</div>` : ""}
+
+        <div class="price-compare">
+          <div class="price-box">
+            <div class="price-box-label">${MedusaI18n.t("brand_price_label")}</div>
+            <div class="price-box-name">${med.name}</div>
+            <div class="price-box-amount">₹${med.mrp}</div>
+          </div>
+          <div class="price-box is-generic">
+            <div class="price-box-label">${MedusaI18n.t("generic_price_label")}</div>
+            <div class="price-box-name">${med.genericName}</div>
+            <div class="price-box-amount">₹${med.genericPrice}</div>
+          </div>
+        </div>
+        ${saving > 0
+          ? `<div class="savings-banner"><span class="mono" style="font-weight:700">₹</span><span>${MedusaI18n.t("you_save", {amount: saving, pct: pct})}</span></div>`
+          : `<div class="info-banner" style="margin-top:12px">${ICON_WARN}<span>${MedusaI18n.t("no_generic_saving")}</span></div>`}
+
+        <div class="buy-row">
+          <a class="action action-secondary" target="_blank" rel="noopener" href="${MedusaStore.buyBrandUrl(med)}"><span>${MedusaI18n.t("buy_brand")}</span></a>
+          <a class="action action-primary" target="_blank" rel="noopener" href="${MedusaStore.buyGenericUrl(med)}"><span>${MedusaI18n.t("buy_generic")}</span></a>
+          <a class="action action-secondary" target="_blank" rel="noopener" href="${MedusaStore.janAushadhiUrl()}"><span>${MedusaI18n.t("buy_jan_aushadhi")}</span></a>
+        </div>
+
+        ${knowMoreHtml(med)}
+
+        ${alts.length ? `
+        <div class="panel" style="padding:16px 18px 4px;margin-top:18px">
+          <div class="panel-title" style="font-size:13px">${MedusaI18n.t("other_brands_same_salt")}</div>
+          <div class="alt-table">
+            ${alts.map(a => {
+              const isCheapest = Math.min(a.mrp, a.genericPrice) === cheapestPrice;
+              return `<div class="alt-row">
+                <div><div class="alt-name">${a.name}</div>${a.company ? `<div class="alt-company">${a.company}</div>` : ""}</div>
+                <div class="alt-price ${isCheapest ? 'is-cheapest' : ''}">₹${a.mrp} <span style="color:var(--faint);font-weight:500">mrp</span></div>
+                <div class="alt-price ${isCheapest ? 'is-cheapest' : ''}">₹${a.genericPrice} <span style="color:var(--faint);font-weight:500">gen.</span></div>
+                <div>${isCheapest ? `<span class="cheapest-pill">${MedusaI18n.t("cheapest_tag")}</span>` : ""}</div>
+              </div>`;
+            }).join("")}
+          </div>
+        </div>` : ""}
+      </div>`;
+
+    resultBox.querySelectorAll("[data-know-toggle]").forEach(el => {
+      el.addEventListener("click", () => el.closest("[data-know-more]").classList.toggle("is-open"));
+    });
+
+    MedusaStore.addHistory({
+      name: med.name, salt: med.salt, dose: med.dose,
+      result: risk.safe ? "safe" : "unsafe", flagged: risk.flagged,
+      genericSaving: risk.safe ? saving : 0,
+    });
+  }
+
+  function search() {
+    const q = input.value.trim();
+    if (!q) return;
+    const med = MedusaStore.findMedicine(q);
+    if (!med) {
+      resultBox.innerHTML = `<div class="toast-result is-risk" style="margin-top:16px">${ICON_WARN}<div><b>${MedusaI18n.t("ocr_no_match")}</b></div></div>`;
+      return;
+    }
+    renderCompare(med);
+  }
+  btn.addEventListener("click", search);
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter") search(); });
+
+  function renderGrid() {
+    const meds = MedusaStore.getAllMedicines();
+    grid.innerHTML = meds.map(m => {
+      const saving = MedusaStore.genericSavingFor(m);
+      const pct = MedusaStore.genericSavingPct(m);
+      return `
+        <div class="generic-tile" data-name="${m.name}">
+          <b>${m.name}</b>
+          <span>${m.salt} · ${m.dose}</span>
+          ${saving > 0 ? `<span class="save-tag">₹${saving} · ${pct}% ${MedusaI18n.getLang()==='hi' ? 'तक सस्ता' : 'cheaper generic'}</span>` : ""}
+        </div>`;
+    }).join("");
+    grid.querySelectorAll(".generic-tile").forEach(tile => {
+      tile.addEventListener("click", () => {
+        input.value = tile.dataset.name;
+        search();
+        resultBox.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
+  const empty = document.createElement("div");
+  empty.className = "empty-note";
+  empty.style.marginTop = "16px";
+  empty.textContent = MedusaI18n.t("generic_no_result");
+  resultBox.appendChild(empty);
+
+  // If arriving from another page with ?med=Name, load it straight away.
+  const params = new URLSearchParams(location.search);
+  const preset = params.get("med");
+  if (preset) { input.value = preset; search(); }
+
+  renderGrid();
+  document.addEventListener("medusa-lang-changed", renderGrid);
+});
+</script>
+
+<script>document.getElementById("footer-year").textContent=new Date().getFullYear();</script>
+<script src="assets/js/sidebar.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="theme-color" content="#045960" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#051619" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Medusa — Prescriptions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css" />
+
+</head>
+<body>
+<div class="app-shell">
+  <div class="sidebar">
+        <a class="brand" href="index.html">
+          <div class="brand-mark"><img src="assets/img/medusa-logo.png" alt="Medusa logo" width="52" height="52"></div>
+          <div>
+            <div class="brand-name">Medusa</div>
+            <div class="brand-note" data-i18n="brand_note">smart medicine record</div>
+          </div>
+        </a>
+        <div class="nav-label" data-i18n="nav_workspace">Workspace</div>
+        <div class="nav-list">
+          <a class="nav-item" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg><span data-i18n="nav_overview">Overview</span></a>
+          <a class="nav-item" href="scan.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8M12 8v8"/></svg><span data-i18n="nav_scan">Scan medicine</span></a>
+          <a class="nav-item" href="risk.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="nav_risk">Salt & risk</span></a>
+          <a class="nav-item nav-active" href="prescriptions.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><path d="M6 3h8a4 4 0 0 1 0 8H6V3Z"/><path d="m11 11 6 10M17 11l-6 10"/></svg><span data-i18n="nav_prescriptions">Prescriptions</span></a>
+          <a class="nav-item" href="generic.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><path d="M20 12 12 20 4 12V4h8l8 8Z"/><circle cx="8.5" cy="8.5" r="1.5"/></svg><span data-i18n="nav_generic">Generic & prices</span></a>
+          <a class="nav-item" href="reminders.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="nav_reminders">Reminders</span><span class="nav-badge" data-reminder-count>0</span></a>
+          <a class="nav-item" href="profile.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-i18n="nav_profile">My profile</span></a>
+        </div>
+        <div class="sidebar-spacer"></div>
+        <div class="index-card care-card">
+          <div class="care-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true"><path d="M20.8 5.7a5.5 5.5 0 0 0-7.8 0L12 6.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.5a5.5 5.5 0 0 0 0-7.8Z"/></svg></div>
+          <div class="care-title" data-i18n="care_title">Connect with a provider</div>
+          <div class="care-copy" data-i18n="care_copy">Share your health record securely with a doctor or pharmacist.</div>
+          <div class="action action-secondary"><span data-i18n="care_action">Share record</span> <svg class="icon" viewBox="0 0 24 24" fill="none" width="14" height="14" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></div>
+        </div>
+        <a class="profile-row" href="profile.html">
+          <div class="avatar">AM</div>
+          <div class="profile-copy">
+            <div class="profile-name" data-i18n="profile_name">User</div>
+            <div class="profile-meta" data-i18n="profile_meta">My profile</div>
+          </div>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" width="15" height="15" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+      </div>
+  <div class="main">
+    <div class="topbar">
+          <div class="top-left"><button class="menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div>
+            <div class="eyebrow" id="todayDate"></div>
+            <div class="page-title" data-i18n="presc_title">Prescriptions & check history</div>
+          </div></div>
+          <div class="top-actions">
+            <div class="lang-toggle" role="button" tabindex="0"><span>EN</span></div>
+            <div class="theme-toggle" role="button" tabindex="0"><div class="theme-thumb"></div><span>light</span></div>
+            <div class="icon-button" role="button" tabindex="0"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></div>
+            <div class="action action-primary" onclick="location.href='scan.html'"><svg class="icon" viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8M12 8v8"/></svg> <span data-i18n="scan_button">Scan medicine</span></div>
+          </div>
+        </div>
+    <div class="content">
+
+      <div class="workspace-page">
+        <div class="workspace-heading">
+          <div>
+            <div class="workspace-kicker" data-i18n="presc_kicker">record</div>
+            <div class="workspace-title" data-i18n="presc_title">Prescriptions & check history</div>
+            <div class="workspace-copy" data-i18n="presc_copy">Every medicine you scan or check is logged here, most recent first.</div>
+          </div>
+        </div>
+        <div class="panel">
+          <div id="historyList"></div>
+        </div>
+      </div>
+
+    </div>
+      <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="assets/img/medusa-logo-dark.png" alt="" width="48" height="48">
+          <div><div class="footer-name">Medusa</div><div class="footer-note" data-i18n="footer_note">Smart medicine record</div></div>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="index.html" data-i18n="nav_overview">Overview</a>
+          <a href="scan.html" data-i18n="nav_scan">Scan medicine</a>
+          <a href="prescriptions.html" data-i18n="nav_prescriptions">Prescriptions</a>
+          <a href="reminders.html" data-i18n="nav_reminders">Reminders</a>
+          <a href="profile.html" data-i18n="nav_profile">My profile</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="footer-year">2026</span> Medusa. <span data-i18n="footer_rights">All rights reserved.</span></span>
+        <span data-i18n="footer_disclaimer">For information only. Not a substitute for professional medical advice.</span>
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/common.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("todayDate").textContent = new Intl.DateTimeFormat(MedusaI18n.getLang()==="hi"?"hi-IN":"en-IN", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+  document.addEventListener("medusa-lang-changed", () => {
+    document.getElementById("todayDate").textContent = new Intl.DateTimeFormat(MedusaI18n.getLang()==="hi"?"hi-IN":"en-IN", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+  });
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  function render() {
+    const lang = MedusaI18n.getLang();
+    const history = MedusaStore.getHistory();
+    const list = document.getElementById("historyList");
+    if (!history.length) {
+      list.innerHTML = `<div class="empty-note">${MedusaI18n.t("presc_empty")}</div>`;
+      return;
+    }
+    list.innerHTML = history.map(h => {
+      const safe = h.result !== "unsafe";
+      const time = new Date(h.time).toLocaleString(lang === "hi" ? "hi-IN" : "en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+      return `
+        <div class="history-row ${safe ? '' : 'is-risk'}">
+          <div class="history-icon">${safe ? "<svg class=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"m5 12 4 4L19 6\"/></svg>" : "<svg class=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M12 9v4M12 17h.01\"/><path d=\"M10.3 3.9 2.4 18a1 1 0 0 0 .9 1.5h17.4a1 1 0 0 0 .9-1.5L13.7 3.9a1 1 0 0 0-1.7 0Z\"/></svg>"}</div>
+          <div class="history-copy"><b>${h.name}</b><span>${h.salt} · ${h.dose} — ${MedusaI18n.t(safe ? 'presc_safe' : 'presc_unsafe')}</span><a class="text-action" style="margin-top:4px;font-size:10.5px" href="generic.html?med=${encodeURIComponent(h.name)}"><span>${MedusaI18n.t("compare_full")}</span></a></div>
+          <div class="history-time">${time}</div>
+        </div>`;
+    }).join("");
+  }
+  render();
+  document.addEventListener("medusa-lang-changed", render);
+});
+</script>
+
+<script>document.getElementById("footer-year").textContent=new Date().getFullYear();</script>
+<script src="assets/js/sidebar.js"></script>
+</body>
+</html>

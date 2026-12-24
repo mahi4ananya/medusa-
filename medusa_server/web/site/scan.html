@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="theme-color" content="#045960" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#051619" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Medusa — Scan medicine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css" />
+
+</head>
+<body>
+<div class="app-shell">
+  <div class="sidebar">
+        <a class="brand" href="index.html">
+          <div class="brand-mark"><img src="assets/img/medusa-logo.png" alt="Medusa logo" width="52" height="52"></div>
+          <div>
+            <div class="brand-name">Medusa</div>
+            <div class="brand-note" data-i18n="brand_note">smart medicine record</div>
+          </div>
+        </a>
+        <div class="nav-label" data-i18n="nav_workspace">Workspace</div>
+        <div class="nav-list">
+          <a class="nav-item" href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg><span data-i18n="nav_overview">Overview</span></a>
+          <a class="nav-item nav-active" href="scan.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8M12 8v8"/></svg><span data-i18n="nav_scan">Scan medicine</span></a>
+          <a class="nav-item" href="risk.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="nav_risk">Salt & risk</span></a>
+          <a class="nav-item" href="prescriptions.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><path d="M6 3h8a4 4 0 0 1 0 8H6V3Z"/><path d="m11 11 6 10M17 11l-6 10"/></svg><span data-i18n="nav_prescriptions">Prescriptions</span></a>
+          <a class="nav-item" href="generic.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><path d="M20 12 12 20 4 12V4h8l8 8Z"/><circle cx="8.5" cy="8.5" r="1.5"/></svg><span data-i18n="nav_generic">Generic & prices</span></a>
+          <a class="nav-item" href="reminders.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="nav_reminders">Reminders</span><span class="nav-badge" data-reminder-count>0</span></a>
+          <a class="nav-item" href="profile.html"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-i18n="nav_profile">My profile</span></a>
+        </div>
+        <div class="sidebar-spacer"></div>
+        <div class="index-card care-card">
+          <div class="care-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true"><path d="M20.8 5.7a5.5 5.5 0 0 0-7.8 0L12 6.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.5a5.5 5.5 0 0 0 0-7.8Z"/></svg></div>
+          <div class="care-title" data-i18n="care_title">Connect with a provider</div>
+          <div class="care-copy" data-i18n="care_copy">Share your health record securely with a doctor or pharmacist.</div>
+          <div class="action action-secondary"><span data-i18n="care_action">Share record</span> <svg class="icon" viewBox="0 0 24 24" fill="none" width="14" height="14" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></div>
+        </div>
+        <a class="profile-row" href="profile.html">
+          <div class="avatar">AM</div>
+          <div class="profile-copy">
+            <div class="profile-name" data-i18n="profile_name">User</div>
+            <div class="profile-meta" data-i18n="profile_meta">My profile</div>
+          </div>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" width="15" height="15" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+      </div>
+  <div class="main">
+    <div class="topbar">
+          <div class="top-left"><button class="menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div>
+            <div class="eyebrow" id="todayDate"></div>
+            <div class="page-title" data-i18n="scanner_title">Scan a prescription or strip</div>
+          </div></div>
+          <div class="top-actions">
+            <div class="lang-toggle" role="button" tabindex="0"><span>EN</span></div>
+            <div class="theme-toggle" role="button" tabindex="0"><div class="theme-thumb"></div><span>light</span></div>
+            <div class="icon-button" role="button" tabindex="0"><svg class="icon" viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></div>
+             
+          </div>
+        </div>
+    <div class="content">
+
+      <div class="workspace-page">
+        <div class="workspace-heading">
+          <div>
+            <div class="workspace-kicker" data-i18n="scanner_kicker">scanner</div>
+            <div class="workspace-title" data-i18n="scanner_title">Scan a prescription or strip</div>
+            <div class="workspace-copy" data-i18n="scanner_copy">Point your camera at the medicine strip or label and capture a clear photo.</div>
+          </div>
+          <span class="secure-chip"><svg class="icon" viewBox="0 0 24 24" fill="none" width="14" height="14" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg> <span data-i18n="secure_chip">Private on this device</span></span>
+        </div>
+
+        <div id="permBanner" class="info-banner" style="display:none"><svg class="icon" viewBox="0 0 24 24" fill="none" width="15" height="15" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a1 1 0 0 0 .9 1.5h17.4a1 1 0 0 0 .9-1.5L13.7 3.9a1 1 0 0 0-1.7 0Z"/></svg><span id="permBannerText"></span></div>
+
+        <div class="scan-workspace">
+          <div class="camera-card" id="cameraCard">
+            <video id="video" autoplay playsinline muted style="display:none"></video>
+            <canvas id="canvas" style="display:none"></canvas>
+            <img id="capturedImg" class="captured" style="display:none" alt="Captured photo"/>
+            <div class="camera-frame" id="cameraFrame" style="display:none"><i></i><i></i><i></i><i></i></div>
+            <div class="camera-center" id="cameraIdle">
+              <div class="camera-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" width="24" height="24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4V7Z"/><circle cx="12" cy="13" r="4"/></svg></div>
+              <b data-i18n="camera_off">Camera off</b>
+              <span data-i18n="scanner_copy">Point your camera at the medicine strip or label and capture a clear photo.</span>
+            </div>
+            <div id="ocrOverlay" class="workspace-scanline" style="display:none"></div>
+            <div class="camera-status" id="cameraStatus" style="display:none"><span></span><span id="cameraStatusText" data-i18n="camera_live">Live</span></div>
+            <div class="crop-layer" id="cropLayer" style="display:none">
+              <div class="crop-hint" data-i18n="crop_hint">Drag the corners to select just the medicine name or label, then scan.</div>
+              <div class="crop-select" id="cropSelect">
+                <i class="crop-handle" data-handle="nw"></i>
+                <i class="crop-handle" data-handle="ne"></i>
+                <i class="crop-handle" data-handle="sw"></i>
+                <i class="crop-handle" data-handle="se"></i>
+              </div>
+            </div>
+            <div class="camera-actions" id="cameraActions" style="display:none"></div>
+          </div>
+
+          <div class="scan-controls">
+            <div class="control-title" data-i18n="scan_button">Scan medicine</div>
+            <div class="control-copy" data-i18n="scanner_copy">Point your camera at the medicine strip or label and capture a clear photo.</div>
+            <div class="action action-primary" id="startCameraBtn"><span data-i18n="camera_start">Start camera</span></div>
+            <label class="action action-secondary" style="cursor:pointer">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M4 15v5h16v-5"/></svg><span data-i18n="upload_photo">Upload photo instead</span>
+              <input type="file" accept="image/*" id="fileInput" style="display:none"/>
+            </label>
+            <label class="ai-toggle-row" for="aiReaderToggle">
+              <input type="checkbox" id="aiReaderToggle"/>
+              <span class="ai-toggle-copy">
+                <b data-i18n="ai_reader_toggle">Handwritten prescription (AI reader)</b>
+                <span data-i18n="ai_reader_hint">For a doctor's handwriting — turns on Claude's vision reader instead of plain text-OCR.</span>
+              </span>
+            </label>
+            <div class="divider-line"><span data-i18n="or_manual">or search manually</span></div>
+            <div class="field-row">
+              <input class="field-input" id="manualInput" type="text" data-i18n-ph="manual_placeholder" placeholder="Type a medicine name, e.g. Dolo 650"/>
+              <div class="action action-secondary" id="manualSearchBtn" style="margin-top:0"><span data-i18n="manual_search">Search</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+      <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="assets/img/medusa-logo-dark.png" alt="" width="48" height="48">
+          <div><div class="footer-name">Medusa</div><div class="footer-note" data-i18n="footer_note">Smart medicine record</div></div>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="index.html" data-i18n="nav_overview">Overview</a>
+          <a href="scan.html" data-i18n="nav_scan">Scan medicine</a>
+          <a href="prescriptions.html" data-i18n="nav_prescriptions">Prescriptions</a>
+          <a href="reminders.html" data-i18n="nav_reminders">Reminders</a>
+          <a href="profile.html" data-i18n="nav_profile">My profile</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="footer-year">2026</span> Medusa. <span data-i18n="footer_rights">All rights reserved.</span></span>
+        <span data-i18n="footer_disclaimer">For information only. Not a substitute for professional medical advice.</span>
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/common.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("todayDate").textContent = new Intl.DateTimeFormat(MedusaI18n.getLang()==="hi"?"hi-IN":"en-IN", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+  document.addEventListener("medusa-lang-changed", () => {
+    document.getElementById("todayDate").textContent = new Intl.DateTimeFormat(MedusaI18n.getLang()==="hi"?"hi-IN":"en-IN", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+  });
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const video = document.getElementById("video");
+  const canvas = document.getElementById("canvas");
+  const capturedImg = document.getElementById("capturedImg");
+  const cameraFrame = document.getElementById("cameraFrame");
+  const cameraIdle = document.getElementById("cameraIdle");
+  const cameraStatus = document.getElementById("cameraStatus");
+  const cameraStatusText = document.getElementById("cameraStatusText");
+  const cameraActions = document.getElementById("cameraActions");
+  const ocrOverlay = document.getElementById("ocrOverlay");
+  const startBtn = document.getElementById("startCameraBtn");
+  const fileInput = document.getElementById("fileInput");
+  const manualInput = document.getElementById("manualInput");
+  const manualBtn = document.getElementById("manualSearchBtn");
+  const permBanner = document.getElementById("permBanner");
+  const permBannerText = document.getElementById("permBannerText");
+  const cameraCard = document.getElementById("cameraCard");
+  const cropLayer = document.getElementById("cropLayer");
+  const cropSelect = document.getElementById("cropSelect");
+  const aiReaderToggle = document.getElementById("aiReaderToggle");
+
+  let stream = null;
+  let currentPhotoUrl = null;
+
+  try { aiReaderToggle.checked = localStorage.getItem("medusa-ai-toggle") === "1"; } catch (e) {}
+  aiReaderToggle.addEventListener("change", () => {
+    try { localStorage.setItem("medusa-ai-toggle", aiReaderToggle.checked ? "1" : "0"); } catch (e) {}
+  });
+
+  function showBanner(text, html) {
+    if (html) permBannerText.innerHTML = html; else permBannerText.textContent = text;
+    permBanner.style.display = "flex";
+  }
+  function hideBanner() {
+    permBanner.style.display = "none";
+  }
+
+  async function startCamera() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      showBanner(MedusaI18n.t("camera_unsupported"));
+      return;
+    }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+      video.srcObject = stream;
+      video.style.display = "block";
+      cameraIdle.style.display = "none";
+      cameraFrame.style.display = "block";
+      cameraStatus.style.display = "flex";
+      cameraStatusText.textContent = MedusaI18n.t("camera_live");
+      capturedImg.style.display = "none";
+      renderCameraActions("live");
+      setStartButtonMode("live");
+    } catch (err) {
+      showBanner(MedusaI18n.t("camera_permission"));
+    }
+  }
+
+  function stopCamera() {
+    if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  }
+
+  function setStartButtonMode(mode) {
+    const span = startBtn.querySelector("span");
+    if (!span) return;
+    if (mode === "live") {
+      span.setAttribute("data-i18n", "camera_stop");
+      span.textContent = MedusaI18n.t("camera_stop");
+    } else {
+      span.setAttribute("data-i18n", "camera_start");
+      span.textContent = MedusaI18n.t("camera_start");
+    }
+  }
+
+  function renderCameraActions(mode) {
+    if (mode === "live") {
+      cameraActions.innerHTML = `
+        <div class="action action-amber" id="captureBtn"><svg class="icon" viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4V7Z"/><circle cx="12" cy="13" r="4"/></svg> <span data-i18n="camera_capture">Capture photo</span></div>
+        <div class="action action-secondary" id="stopCamBtn"><svg class="icon" viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg> <span data-i18n="camera_stop">Turn off camera</span></div>`;
+      cameraActions.style.display = "flex";
+      document.getElementById("captureBtn").addEventListener("click", capturePhoto);
+      document.getElementById("stopCamBtn").addEventListener("click", turnOffCamera);
+    } else if (mode === "crop") {
+      cameraActions.innerHTML = `
+        <div class="action action-secondary" id="retakeBtn"><svg class="icon" viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8M12 8v8"/></svg> <span data-i18n="camera_retake">Retake</span></div>
+        <div class="action action-secondary" id="useFullBtn"><span data-i18n="crop_use_full_btn">Use full photo</span></div>
+        <div class="action action-amber" id="scanCropBtn"><svg class="icon" viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg> <span data-i18n="crop_scan_btn">Scan selection</span></div>`;
+      cameraActions.style.display = "flex";
+      document.getElementById("retakeBtn").addEventListener("click", () => { exitCropMode(); startCamera(); });
+      document.getElementById("useFullBtn").addEventListener("click", () => { exitCropMode(); processImage(currentPhotoUrl); });
+      document.getElementById("scanCropBtn").addEventListener("click", confirmCrop);
+    } else {
+      cameraActions.style.display = "none";
+    }
+    MedusaI18n.apply();
+  }
+
+  function turnOffCamera() {
+    stopCamera();
+    video.style.display = "none";
+    cameraFrame.style.display = "none";
+    cameraStatus.style.display = "none";
+    capturedImg.style.display = "none";
+    cameraIdle.style.display = "";
+    renderCameraActions("idle");
+    setStartButtonMode("idle");
+  }
+
+  function capturePhoto() {
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext("2d").drawImage(video, 0, 0);
+    video.style.display = "none";
+    cameraFrame.style.display = "none";
+    stopCamera();
+    setStartButtonMode("idle");
+    enterCropMode(canvas.toDataURL("image/png"));
+  }
+
+  fileInput.addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      video.style.display = "none";
+      cameraIdle.style.display = "none";
+      cameraFrame.style.display = "none";
+      cameraStatus.style.display = "none";
+      stopCamera();
+      setStartButtonMode("idle");
+      enterCropMode(ev.target.result);
+    };
+    reader.readAsDataURL(file);
+    fileInput.value = "";
+  });
+
+  // --- Crop tool: shown right after a photo is captured/uploaded, so only
+  // the medicine name/label needs to go through OCR instead of the whole
+  // frame (strips, boxes and full prescriptions often have a lot of other
+  // text on them that can confuse matching). ---
+
+  function enterCropMode(dataUrl) {
+    currentPhotoUrl = dataUrl;
+    cameraIdle.style.display = "none";
+    capturedImg.classList.add("is-cropping");
+    capturedImg.style.display = "block";
+    const showCrop = () => { initCropSelect(); cropLayer.style.display = "block"; };
+    if (capturedImg.complete && capturedImg.src === dataUrl) { showCrop(); }
+    else { capturedImg.onload = showCrop; }
+    capturedImg.src = dataUrl;
+    renderCameraActions("crop");
+  }
+
+  function exitCropMode() {
+    cropLayer.style.display = "none";
+    capturedImg.classList.remove("is-cropping");
+  }
+
+  // The photo is shown with object-fit: contain while cropping (so nothing
+  // is clipped), which letterboxes it inside the camera card — this works
+  // out the actual on-screen rectangle the image pixels occupy so the crop
+  // selection can be mapped back to real image coordinates.
+  function getImageDisplayRect() {
+    const cardRect = cameraCard.getBoundingClientRect();
+    const naturalW = capturedImg.naturalWidth || 1;
+    const naturalH = capturedImg.naturalHeight || 1;
+    const scale = Math.min(cardRect.width / naturalW, cardRect.height / naturalH);
+    const width = naturalW * scale;
+    const height = naturalH * scale;
+    return {
+      left: (cardRect.width - width) / 2,
+      top: (cardRect.height - height) / 2,
+      width, height, scale, cardWidth: cardRect.width, cardHeight: cardRect.height,
+    };
+  }
+
+  let cropRect = null; // current selection, in camera-card-relative px
+  let imgRect = null;  // where the photo itself sits within the card
+
+  function applyCropRectStyle() {
+    cropSelect.style.left = cropRect.left + "px";
+    cropSelect.style.top = cropRect.top + "px";
+    cropSelect.style.width = cropRect.width + "px";
+    cropSelect.style.height = cropRect.height + "px";
+  }
+
+  function initCropSelect() {
+    imgRect = getImageDisplayRect();
+    const w = imgRect.width * 0.72;
+    const h = imgRect.height * 0.42;
+    cropRect = {
+      left: imgRect.left + (imgRect.width - w) / 2,
+      top: imgRect.top + (imgRect.height - h) / 2,
+      width: w, height: h,
+    };
+    applyCropRectStyle();
+  }
+
+  function clampCropRect() {
+    const minSize = 32;
+    cropRect.width = Math.max(minSize, Math.min(cropRect.width, imgRect.width));
+    cropRect.height = Math.max(minSize, Math.min(cropRect.height, imgRect.height));
+    cropRect.left = Math.max(imgRect.left, Math.min(cropRect.left, imgRect.left + imgRect.width - cropRect.width));
+    cropRect.top = Math.max(imgRect.top, Math.min(cropRect.top, imgRect.top + imgRect.height - cropRect.height));
+  }
+
+  let dragMode = null; // "move" | "nw" | "ne" | "sw" | "se"
+  let dragStart = null;
+
+  function pointerXY(e) {
+    const cardRect = cameraCard.getBoundingClientRect();
+    return { x: e.clientX - cardRect.left, y: e.clientY - cardRect.top };
+  }
+
+  function onDragStart(mode) {
+    return (e) => {
+      e.preventDefault();
+      dragMode = mode;
+      dragStart = { ...pointerXY(e), rect: { ...cropRect } };
+      e.target.setPointerCapture && e.target.setPointerCapture(e.pointerId);
+    };
+  }
+
+  function onDragMove(e) {
+    if (!dragMode || !dragStart) return;
+    const pos = pointerXY(e);
+    const dx = pos.x - dragStart.x;
+    const dy = pos.y - dragStart.y;
+    const r = dragStart.rect;
+    if (dragMode === "move") {
+      cropRect.left = r.left + dx;
+      cropRect.top = r.top + dy;
+    } else {
+      let left = r.left, top = r.top, right = r.left + r.width, bottom = r.top + r.height;
+      if (dragMode.includes("w")) left = r.left + dx;
+      if (dragMode.includes("e")) right = r.left + r.width + dx;
+      if (dragMode.includes("n")) top = r.top + dy;
+      if (dragMode.includes("s")) bottom = r.top + r.height + dy;
+      cropRect.left = Math.min(left, right - 24);
+      cropRect.top = Math.min(top, bottom - 24);
+      cropRect.width = Math.max(24, right - cropRect.left);
+      cropRect.height = Math.max(24, bottom - cropRect.top);
+    }
+    clampCropRect();
+    applyCropRectStyle();
+  }
+
+  function onDragEnd() { dragMode = null; dragStart = null; }
+
+  cropSelect.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("[data-handle]")) return;
+    onDragStart("move")(e);
+  });
+  cropSelect.querySelectorAll("[data-handle]").forEach((handle) => {
+    handle.addEventListener("pointerdown", onDragStart(handle.dataset.handle));
+  });
+  cropLayer.addEventListener("pointermove", onDragMove);
+  window.addEventListener("pointerup", onDragEnd);
+
+  function confirmCrop() {
+    if (!cropRect || !imgRect) { processImage(currentPhotoUrl); return; }
+    const natX = (cropRect.left - imgRect.left) / imgRect.scale;
+    const natY = (cropRect.top - imgRect.top) / imgRect.scale;
+    const natW = cropRect.width / imgRect.scale;
+    const natH = cropRect.height / imgRect.scale;
+    const cropCanvas = document.createElement("canvas");
+    cropCanvas.width = Math.max(1, Math.round(natW));
+    cropCanvas.height = Math.max(1, Math.round(natH));
+    cropCanvas.getContext("2d").drawImage(capturedImg, natX, natY, natW, natH, 0, 0, cropCanvas.width, cropCanvas.height);
+    exitCropMode();
+    processImage(cropCanvas.toDataURL("image/png"));
+  }
+
+  // Routes a captured/uploaded image to whichever reader the person picked.
+  // Printed strips/labels stay on Tesseract (fast, fully offline). A ticked
+  // "handwritten prescription" toggle instead sends the photo to Medusa's
+  // own backend, which reads it with Claude's vision API — the only
+  // realistic way to read a doctor's cursive handwriting, which plain OCR
+  // engines are not built to understand.
+  function processImage(dataUrl) {
+    if (aiReaderToggle.checked) {
+      runAIRead(dataUrl);
+    } else {
+      runOCR(dataUrl);
+    }
+  }
+
+  // Once we have text (from OCR or a manual search), Medusa's job on this
+  // page is done: log any recognised medicines to history, hand the raw
+  // text to the results page, and navigate there. All matching, "know
+  // more", buying, pricing and the e-copy view now live on scan-result.html
+  // so there is one single, full-detail place to see what was found.
+  function goToResult(text) {
+    const matches = MedusaStore.findAllMedicines(text);
+    matches.forEach((med) => {
+      const risk = MedusaStore.checkAllergyRisk(med);
+      MedusaStore.addHistory({
+        name: med.name, salt: med.salt, dose: med.dose,
+        result: risk.safe ? "safe" : "unsafe", flagged: risk.flagged,
+        genericSaving: risk.safe ? MedusaStore.genericSavingFor(med) : 0,
+      });
+    });
+    try { sessionStorage.setItem("medusa-scan-text", text || ""); } catch (e) {}
+    location.href = "scan-result.html";
+  }
+
+  async function runOCR(dataUrl) {
+    hideBanner();
+    cameraActions.style.display = "none";
+    ocrOverlay.style.display = "block";
+    cameraStatus.style.display = "flex";
+    cameraStatusText.textContent = MedusaI18n.t("ocr_reading");
+    try {
+      const { data } = await Tesseract.recognize(dataUrl, "eng");
+      ocrOverlay.style.display = "none";
+      cameraStatus.style.display = "none";
+      goToResult((data && data.text) || "");
+    } catch (err) {
+      ocrOverlay.style.display = "none";
+      cameraStatus.style.display = "none";
+      turnOffCamera();
+      showBanner(MedusaI18n.t("ocr_no_match"));
+    }
+  }
+
+  // Splits a data URL into its base64 payload + media type, as the
+  // Anthropic API's image blocks want them.
+  function splitDataUrl(dataUrl) {
+    const m = /^data:([^;]+);base64,(.*)$/.exec(dataUrl || "");
+    return m ? { mediaType: m[1], data: m[2] } : null;
+  }
+
+  // Reads a doctor's handwriting via Medusa's own backend (see /api/read-
+  // prescription.js), which holds the Anthropic key server-side and does
+  // the actual vision-model call — the browser never sees or sends an API
+  // key. The returned medicine names are fuzzy-matched the same way OCR
+  // text is, so a slightly-off reading ("Enzowmac") still resolves against
+  // the known medicine list, and anything genuinely unrecognised still
+  // falls through to the usual "add this yourself" flow on the results page.
+  async function runAIRead(dataUrl) {
+    hideBanner();
+    cameraActions.style.display = "none";
+    ocrOverlay.style.display = "block";
+    cameraStatus.style.display = "flex";
+    cameraStatusText.textContent = MedusaI18n.t("ai_reading");
+    const img = splitDataUrl(dataUrl);
+    try {
+      const resp = await fetch("/api/read-prescription", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ imageBase64: img.data, mediaType: img.mediaType }),
+      });
+      ocrOverlay.style.display = "none";
+      cameraStatus.style.display = "none";
+      if (resp.status === 429) {
+        turnOffCamera();
+        showBanner(MedusaI18n.t("ai_rate_limited"));
+        return;
+      }
+      if (resp.status === 501) {
+        turnOffCamera();
+        showBanner(MedusaI18n.t("ai_not_deployed"));
+        return;
+      }
+      if (!resp.ok) throw new Error("AI read failed: " + resp.status);
+      const data = await resp.json();
+      const raw = (data.content || []).map((b) => b.text || "").join("\n").trim();
+      const cleaned = raw.replace(/^```(?:json)?/i, "").replace(/```$/, "").trim();
+      let items = [];
+      try { items = JSON.parse(cleaned); } catch (e) { items = []; }
+      if (!Array.isArray(items) || !items.length) {
+        turnOffCamera();
+        showBanner(MedusaI18n.t("ai_none_found"));
+        return;
+      }
+      // Feed the AI's readings through the exact same text pipeline OCR
+      // uses (goToResult -> findAllMedicines -> matched/unmatched split on
+      // scan-result.html), so nothing downstream needs to know or care
+      // whether the text came from Tesseract or from Claude's vision API.
+      const text = items.map((it) => [it.name, it.dose, it.duration].filter(Boolean).join(" ")).join("\n");
+      goToResult(text);
+    } catch (err) {
+      ocrOverlay.style.display = "none";
+      cameraStatus.style.display = "none";
+      turnOffCamera();
+      showBanner(MedusaI18n.t("ai_error"));
+    }
+  }
+
+  startBtn.addEventListener("click", () => {
+    if (stream) { turnOffCamera(); } else { startCamera(); }
+  });
+  manualBtn.addEventListener("click", () => {
+    const q = manualInput.value.trim();
+    if (!q) return;
+    goToResult(q);
+  });
+  manualInput.addEventListener("keydown", (e) => { if (e.key === "Enter") manualBtn.click(); });
+
+  window.addEventListener("beforeunload", stopCamera);
+});
+</script>
+
+<script>document.getElementById("footer-year").textContent=new Date().getFullYear();</script>
+<script src="assets/js/sidebar.js"></script>
+</body>
+</html>
