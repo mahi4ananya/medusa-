@@ -23,9 +23,9 @@ class ReadPrescriptionRoute extends Route {
   var _count = 0;
 
   Response _json(int status, Object data) => Response(
-        status,
-        body: Body.fromString(jsonEncode(data), mimeType: MimeType.json),
-      );
+    status,
+    body: Body.fromString(jsonEncode(data), mimeType: MimeType.json),
+  );
 
   @override
   Future<Result> handleCall(Session session, Request request) async {
@@ -50,28 +50,37 @@ class ReadPrescriptionRoute extends Route {
         type = 'image/png';
       }
 
-      final upstream = await client
-          .postUrl(Uri.parse('https://api.anthropic.com/v1/messages'));
+      final upstream = await client.postUrl(
+        Uri.parse('https://api.anthropic.com/v1/messages'),
+      );
       upstream.headers
         ..set('content-type', 'application/json')
         ..set('x-api-key', key)
         ..set('anthropic-version', '2023-06-01');
-      upstream.add(utf8.encode(jsonEncode({
-        'model': 'claude-sonnet-5',
-        'max_tokens': 1024,
-        'messages': [
-          {
-            'role': 'user',
-            'content': [
+      upstream.add(
+        utf8.encode(
+          jsonEncode({
+            'model': 'claude-sonnet-5',
+            'max_tokens': 1024,
+            'messages': [
               {
-                'type': 'image',
-                'source': {'type': 'base64', 'media_type': type, 'data': image},
+                'role': 'user',
+                'content': [
+                  {
+                    'type': 'image',
+                    'source': {
+                      'type': 'base64',
+                      'media_type': type,
+                      'data': image,
+                    },
+                  },
+                  {'type': 'text', 'text': _prompt},
+                ],
               },
-              {'type': 'text', 'text': _prompt},
             ],
-          },
-        ],
-      })));
+          }),
+        ),
+      );
       final reply = await upstream.close();
       final text = await reply.transform(utf8.decoder).join();
       if (reply.statusCode != 200) {
